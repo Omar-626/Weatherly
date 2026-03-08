@@ -1,0 +1,121 @@
+﻿import { useEffect, useState } from "react"
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faRectangleXmark } from '@fortawesome/free-regular-svg-icons'
+
+const weatherCodes = {
+    0: { description: "Clear sky", icon: "☀️" },
+    1: { description: "Mainly clear", icon: "🌤️" },
+    2: { description: "Partly cloudy", icon: "⛅" },
+    3: { description: "Overcast", icon: "☁️" },
+
+    45: { description: "Fog", icon: "🌫️" },
+    48: { description: "Fog", icon: "🌫️" },
+
+    51: { description: "Light drizzle", icon: "🌦️" },
+    53: { description: "Drizzle", icon: "🌦️" },
+    55: { description: "Heavy drizzle", icon: "🌧️" },
+
+    61: { description: "Light rain", icon: "🌦️" },
+    63: { description: "Rain", icon: "🌧️" },
+    65: { description: "Heavy rain", icon: "🌧️" },
+
+    80: { description: "Rain showers", icon: "🌦️" },
+    81: { description: "Heavy rain showers", icon: "🌧️" },
+
+    95: { description: "Thunderstorm", icon: "⛈️" }
+}
+
+function getWindDirection(deg) {
+    const directions = [
+        "North",
+        "North-East",
+        "East",
+        "South-East",
+        "South",
+        "South-West",
+        "West",
+        "North-West"
+    ]
+
+    const index = Math.round(deg / 45) % 8
+    return directions[index]
+}
+
+function WeatherCard({ city, handleRemoveCity }) {
+    const [weather, setWeather] = useState({})
+    const [isLoading, setIsLoading] = useState(false)
+
+    const weatherCode = weather.current_weather?.weathercode
+    const weatherInfo = weatherCodes[weatherCode]
+
+    const fetchCityWeather = async (city, { showLoader = false } = {}) => {
+        try {
+            if (showLoader) setIsLoading(true);
+            const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current_weather=true`)
+            const data = await response.json()
+            setWeather(data)
+        } finally {
+            setIsLoading(false)
+        }
+    }
+
+
+
+    const currentWeather = weather.current_weather
+    const temperature = currentWeather?.temperature
+    const windSpeed = currentWeather?.windspeed
+    const windDirection = currentWeather?.winddirection
+
+
+    useEffect(() => {
+        fetchCityWeather(city, { showLoader: true })
+
+        const intervalId = setInterval(() => {
+            fetchCityWeather(city)
+        }, 60000);
+
+        return () => clearInterval(intervalId)
+    }, [city]);
+
+    const handleClickDelete = () => {
+        handleRemoveCity(city.id)
+    }
+
+
+
+    return (
+        <div className="text-left p-5 flex flex-col gap-2 rounded-md border border-gray-300/50 m-5">
+            <div className="flex justify-between">
+                <h2 className="text-xl font-semibold">{city.name}, {city.country}</h2>
+                <span onClick={handleClickDelete}
+                    className="text-xl hover:text-red-500 transition-all duration-300" ><FontAwesomeIcon icon={faRectangleXmark} /></span>
+            </div>
+
+            {isLoading ? (
+                <div className="animate-pulse space-y-3">
+                    <div className="h-10 w-36 rounded bg-neutral-700/50" />
+                    <div className="h-6 w-48 rounded bg-neutral-700/40" />
+                    <div className="h-5 w-64 rounded bg-neutral-700/30" />
+                </div>
+            ) : (
+                <>
+                    <p className="text-4xl font-bold text-white">
+                        {typeof temperature === "number" ? `${Math.round(temperature)} °C` : "--"}
+                    </p>
+                    <p className="text-lg font-semibold">
+                        {weatherInfo?.description ?? "Unknown weather"} <span className=" text-2xl">{weatherInfo?.icon ?? ""}</span>
+                    </p>
+                    <p className="text-md text-[#9a9a9a]">
+                        Wind Speed: <span className="font-semibold text-white">{typeof windSpeed === "number" ? Math.round(windSpeed) : "--"}</span> km/h |
+                        Wind direction: <span className="font-semibold text-white">{typeof windDirection === "number" ? getWindDirection(windDirection) : "--"}</span> ({typeof windDirection === "number" ? Math.round(windDirection) : "--"}°)
+                    </p>
+                </>
+            )}
+        </div>
+    )
+}
+
+export default WeatherCard
+
+
+
