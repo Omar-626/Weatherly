@@ -86,11 +86,11 @@ function WeatherCard({ city, handleRemoveCity }) {
 
 
     return (
-        <div className="text-left p-3 sm:p-4 md:p-5 flex flex-col gap-1 md:gap-2 rounded-md border border-gray-300/50 m-2 sm:m-3 md:m-5">
+        <div className="text-left p-3 max-[399px]:p-2 sm:p-4 md:p-5 flex flex-col gap-1 md:gap-2 rounded-md border border-gray-300/50 m-2 max-[399px]:m-1 sm:m-3 md:m-5">
             <div className="flex justify-between">
-                <h2 className="text-lg md:text-xl font-semibold">{city.name}, {city.country}</h2>
+                <h2 className="text-lg max-[399px]:text-base md:text-xl font-semibold">{city.name}, {city.country}</h2>
                 <span onClick={handleClickDelete}
-                    className="text-lg md:text-xl hover:text-red-500 transition-all duration-300" ><FontAwesomeIcon icon={faRectangleXmark} /></span>
+                    className="text-lg max-[399px]:text-base md:text-xl hover:text-red-500 transition-all duration-300" ><FontAwesomeIcon icon={faRectangleXmark} /></span>
             </div>
 
             {isLoading ? (
@@ -101,13 +101,13 @@ function WeatherCard({ city, handleRemoveCity }) {
                 </div>
             ) : (
                 <>
-                    <p className="text-3xl md:text-4xl font-bold text-white">
+                    <p className="text-3xl max-[399px]:text-2xl md:text-4xl font-bold text-white">
                         {typeof temperature === "number" ? `${Math.round(temperature)} °C` : "--"}
                     </p>
-                    <p className="text-base md:text-lg font-semibold">
-                        {weatherInfo?.description ?? "Unknown weather"} <span className="text-xl md:text-2xl">{weatherInfo?.icon ?? ""}</span>
+                    <p className="text-base max-[399px]:text-sm md:text-lg font-semibold">
+                        {weatherInfo?.description ?? "Unknown weather"} <span className="text-xl max-[399px]:text-lg md:text-2xl">{weatherInfo?.icon ?? ""}</span>
                     </p>
-                    <p className="text-sm md:text-md text-[#9a9a9a]">
+                    <p className="text-sm max-[399px]:text-xs md:text-md text-[#9a9a9a]">
                         Wind Speed: <span className="font-semibold text-white">{typeof windSpeed === "number" ? Math.round(windSpeed) : "--"}</span> km/h |
                         Wind direction: <span className="font-semibold text-white">{typeof windDirection === "number" ? getWindDirection(windDirection) : "--"}</span> ({typeof windDirection === "number" ? Math.round(windDirection) : "--"}°)
                     </p>
@@ -118,4 +118,3 @@ function WeatherCard({ city, handleRemoveCity }) {
 }
 
 export default WeatherCard
-

@@ -24,7 +24,7 @@ function App() {
   }, [cities])
 
   return (
-    <main className="w-[94%] md:w-85/100 lg:w-8/10 mx-auto my-4 md:my-10 text-center p-4 sm:p-6 md:p-10">
+    <main className="overflow-hidden w-[94%] max-[399px]:w-[97%] md:w-85/100 lg:w-8/10 mx-auto my-4 max-[399px]:my-2 md:my-10 text-center p-4 max-[399px]:p-2 sm:p-6 md:p-10">
       <Header />
       <Search handleAddCity={handleAddCity} />
       {cities.length > 0 && <div className='grid grid-cols-1 md:grid-cols-2 my-5'>
