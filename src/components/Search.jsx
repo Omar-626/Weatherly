@@ -85,16 +85,16 @@ function Search({ handleAddCity }) {
 
 
     return (
-        <div className="mt-8">
+        <div className="mt-5 md:mt-8">
             <input
                 value={query}
                 onChange={(e) => handleSearch(e.target.value)}
                 onKeyDown={handleInputKeyDown}
                 type="text"
                 placeholder="Search a City"
-                className="text-xl mx-auto block w-[80%] rounded-xl border border-neutral-500/70 bg-neutral-900/30 px-5 py-3 text-neutral-100 placeholder:text-neutral-400 outline-none transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-gray-500 hover:bg-neutral-900/45 hover:shadow-[0_0_0_4px_rgba(107,114,128,0.12)] focus:-translate-y-0.5 focus:border-gray-700 focus:bg-neutral-900/55 focus:shadow-[0_0_0_3px_rgba(107,114,128,0.10)]"
+                className="text-lg md:text-xl mx-auto block w-full sm:w-[90%] md:w-[80%] rounded-xl border border-neutral-500/70 bg-neutral-900/30 px-3 sm:px-4 md:px-5 py-2 md:py-3 text-neutral-100 placeholder:text-neutral-400 outline-none transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-gray-500 hover:bg-neutral-900/45 hover:shadow-[0_0_0_4px_rgba(107,114,128,0.12)] focus:-translate-y-0.5 focus:border-gray-700 focus:bg-neutral-900/55 focus:shadow-[0_0_0_3px_rgba(107,114,128,0.10)]"
             />
-            {searchedCities.length > 0 && <div className="text-lg flex flex-col gap-2 text-left w-8/10 mx-auto p-3 border border-gray-300/30 rounded-sm">
+            {searchedCities.length > 0 && <div className="text-base md:text-lg flex flex-col gap-1 md:gap-2 text-left w-full sm:w-[90%] md:w-8/10 mx-auto p-2 md:p-3 border border-gray-300/30 rounded-sm">
                 {searchedCities.map((city, index) => {
                     return (
                         <div onClick={() => handleSelectingCity(city)}
