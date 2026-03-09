@@ -54,6 +54,8 @@ function WeatherCard({ city, handleRemoveCity }) {
             const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current_weather=true`)
             const data = await response.json()
             setWeather(data)
+        } catch (error) {
+            console.error("Failed to fetch city weather:", error)
         } finally {
             setIsLoading(false)
         }
@@ -116,6 +118,5 @@ function WeatherCard({ city, handleRemoveCity }) {
 }
 
 export default WeatherCard
-
 
 

@@ -16,9 +16,13 @@ function Search({ handleAddCity }) {
         const timeout = setTimeout(() => {
             const filterCities = async () => {
                 if (trimmedQuery.length >= 2) {
-                    const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${trimmedQuery}`)
-                    const data = await response.json()
-                    setSearchedCities(data.results ?? [])
+                    try {
+                        const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${trimmedQuery}`)
+                        const data = await response.json()
+                        setSearchedCities(data.results ?? [])
+                    } catch (error) {
+                        console.error("Failed to fetch searched cities:", error)
+                    }
                 } else {
                     setSearchedCities([])
                 }
