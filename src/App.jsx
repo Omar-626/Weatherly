@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import './App.css'
 import Header from './components/Header'
 import Search from './components/Search'
@@ -7,7 +7,9 @@ import WeatherCard from './components/WeatherCard'
 
 function App() {
 
-  const [cities, setCities] = useState([])
+  const savedCities = JSON.parse(localStorage.getItem("cities")) || []
+
+  const [cities, setCities] = useState(savedCities)
 
   const handleAddCity = (city) => {
     setCities(prevCities => [...prevCities, city])
@@ -16,6 +18,10 @@ function App() {
   const handleRemoveCity = (cityId) => {
     setCities(prevCities => prevCities.filter(city => city.id !== cityId))
   }
+
+  useEffect(() => {
+    localStorage.setItem("cities", JSON.stringify(cities))
+  }, [cities])
 
   return (
     <main className="w-90/100 md:w-85/100 lg:w-8/10 mx-auto my-10 text-center border-neutral-500/70 border-2 rounded-lg p-10">
