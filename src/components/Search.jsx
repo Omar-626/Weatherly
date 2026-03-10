@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-function Search({ handleAddCity }) {
+function Search({ handleAddCity, selectedCityIds = [] }) {
 
     const [query, setQuery] = useState("")
     const [searchedCities, setSearchedCities] = useState([])
@@ -42,6 +42,12 @@ function Search({ handleAddCity }) {
     }, [searchedCities, activeIndex])
 
     const handleSelectingCity = (city) => {
+        if (!city?.id || selectedCityIds.includes(city.id)) {
+            setQuery('')
+            setSearchedCities([])
+            setActiveIndex(-1)
+            return
+        }
         handleAddCity(city)
         setQuery('')
         setSearchedCities([])
@@ -80,7 +86,7 @@ function Search({ handleAddCity }) {
 
     const getCityCountry = (city) => {
         if (city.country === "Israel") return "Palestine"
-        return city.country || "Paelstine"
+        return city.country || "Palestine"
     }
 
 
