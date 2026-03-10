@@ -8,7 +8,7 @@ function Header() {
             <div className="flex items-center gap-2 max-[399px]:gap-1 md:gap-4">
                 <div>
                     <h1 className="font-semibold text-2xl max-[399px]:text-xl md:text-4xl pb-1 md:pb-2.5">
-                        Weather App
+                        Weatherly
                     </h1>
                     <h3 className="font-semibold text-sm max-[399px]:text-[10px] md:text-base text-neutral-400">
                         Weather updates every <strong className='text-[#c7c0c0]'>Minute</strong> ⚡
