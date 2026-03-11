@@ -31,7 +31,7 @@ function App() {
       <Header />
       <Search handleAddCity={handleAddCity} selectedCityIds={cities.map(city => city.id)} />
       {cities.length > 0 && <div className='grid grid-cols-1 md:grid-cols-2 my-5'>
-        {cities.map(city => (
+        {[...cities].reverse().map(city => (
           <WeatherCard key={city.id} city={city} handleRemoveCity={handleRemoveCity} />
         ))}
       </div>}

@@ -83,12 +83,17 @@ function WeatherCard({ city, handleRemoveCity }) {
         handleRemoveCity(city.id)
     }
 
+    const getCityCountry = (city) => {
+        if (city.country === "Israel") return "Palestine"
+        return city.country || "Palestine"
+    }
+
 
 
     return (
         <div className="text-left p-3 max-[399px]:p-2 sm:p-4 md:p-5 flex flex-col gap-1 md:gap-2 rounded-md border border-gray-300/50 m-2 max-[399px]:m-1 sm:m-3 md:m-5">
             <div className="flex justify-between">
-                <h2 className="text-lg max-[399px]:text-base md:text-xl font-semibold">{city.name}, {city.country}</h2>
+                <h2 className="text-lg max-[399px]:text-base md:text-xl font-semibold">{city.name}, {getCityCountry(city)}</h2>
                 <span onClick={handleClickDelete}
                     className="text-lg max-[399px]:text-base md:text-xl hover:text-red-500 transition-all duration-300" ><FontAwesomeIcon icon={faRectangleXmark} /></span>
             </div>
